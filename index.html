@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sorteo Navideño Medio Melón · Conecta MX</title>
+<meta name="description" content="Sorteo Navideño Medio Melón de Conecta MX. Solo 1000 boletos a $690 cada uno. ¡Compra el tuyo!">
+<meta property="og:title" content="Sorteo Navideño Medio Melón · Conecta MX">
+<meta property="og:description" content="Solo 1000 boletos a $690 cada uno. ¡Compra el tuyo!">
+<meta property="og:image" content="sorteo.webp">
+<meta name="theme-color" content="#0b2a7a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="sorteo.webp">
+<style>
+  :root{
+    --blue-900:#061a52;
+    --blue-800:#0b2a7a;
+    --blue-600:#1747c9;
+    --white:#ffffff;
+    --gold:#ffd23f;
+    --gold-dark:#f5a300;
+    --ink:#0b1533;
+    --font:'Outfit',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{min-height:100%}
+  body{
+    font-family:var(--font);
+    color:var(--white);
+    background:
+      radial-gradient(120% 60% at 50% 0%, #1d4fd8 0%, transparent 60%),
+      linear-gradient(180deg,var(--blue-800) 0%,var(--blue-900) 100%);
+    background-attachment:fixed;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:calc(96px + env(safe-area-inset-bottom));
+    overflow-x:hidden;
+  }
+  /* snow */
+  .snow{position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:
+      radial-gradient(2px 2px at 20% 30%,#fff9 50%,transparent 51%),
+      radial-gradient(2px 2px at 70% 10%,#fff8 50%,transparent 51%),
+      radial-gradient(3px 3px at 40% 70%,#fff6 50%,transparent 51%),
+      radial-gradient(2px 2px at 85% 55%,#fff7 50%,transparent 51%),
+      radial-gradient(3px 3px at 10% 85%,#fff5 50%,transparent 51%);
+    background-size:300px 300px;animation:snow 14s linear infinite}
+  @keyframes snow{to{background-position:0 300px,0 300px,0 300px,0 300px,0 300px}}
+
+  main{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:16px 16px 24px;
+    display:flex;flex-direction:column;align-items:center;text-align:center}
+
+  .tag{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;
+    letter-spacing:.08em;text-transform:uppercase;background:#ffffff1f;border:1px solid #ffffff40;
+    padding:8px 14px;border-radius:999px;margin:4px 0 14px}
+  .tag .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 #ffd23f;animation:ping 1.6s infinite}
+  @keyframes ping{70%{box-shadow:0 0 0 8px #ffd23f00}100%{box-shadow:0 0 0 0 #ffd23f00}}
+
+  .hero{width:100%;border-radius:20px;overflow:hidden;
+    box-shadow:0 20px 50px -10px #000a, 0 0 0 1px #ffffff26;aspect-ratio:1/1;background:var(--blue-800)}
+  .hero img{display:block;width:100%;height:100%;object-fit:cover}
+
+  /* CTA zone */
+  .cta-zone{width:100%;margin-top:22px;display:flex;flex-direction:column;align-items:center;gap:6px}
+  .cta-label{font-weight:900;font-size:clamp(22px,6.4vw,30px);line-height:1.1;text-transform:uppercase;
+    color:var(--gold);text-shadow:0 2px 0 #0006}
+  .arrows{display:flex;gap:18px;justify-content:center;height:56px;align-items:flex-start}
+  .arrows svg{width:34px;height:34px;color:var(--gold);filter:drop-shadow(0 2px 0 #0005);animation:bounce 1s ease-in-out infinite}
+  .arrows svg:nth-child(2){width:44px;height:44px;animation-delay:.15s}
+  .arrows svg:nth-child(3){animation-delay:.3s}
+  @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(14px)}}
+
+  .row{display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
+  .side-arrow{flex:none;width:34px;height:34px;color:var(--gold);animation:nudgeR .9s ease-in-out infinite}
+  .side-arrow.r{animation-name:nudgeL}
+  @keyframes nudgeR{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
+  @keyframes nudgeL{0%,100%{transform:translateX(0) scaleX(-1)}50%{transform:translateX(-8px) scaleX(-1)}}
+
+  .btn{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;
+    width:100%;min-height:72px;padding:16px 22px;border-radius:18px;
+    font-family:var(--font);font-weight:900;font-size:clamp(20px,6vw,26px);letter-spacing:.02em;
+    text-transform:uppercase;text-decoration:none;color:var(--ink);
+    background:linear-gradient(180deg,var(--gold) 0%,var(--gold-dark) 100%);
+    box-shadow:0 6px 0 #b36f00, 0 14px 30px -6px #ffb70099;
+    cursor:pointer;overflow:hidden;-webkit-tap-highlight-color:transparent;
+    animation:pulse 1.8s ease-in-out infinite;transition:transform .15s ease, box-shadow .15s ease}
+  .btn svg{width:28px;height:28px;flex:none}
+  .btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;
+    background:linear-gradient(100deg,transparent,#ffffffb3,transparent);transform:skewX(-20deg);
+    animation:shine 2.6s ease-in-out infinite}
+  .btn:hover{filter:brightness(1.05)}
+  .btn:active{transform:translateY(4px);box-shadow:0 2px 0 #b36f00,0 6px 16px -6px #ffb70099}
+  .btn:focus-visible{outline:4px solid #fff;outline-offset:4px}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+  @keyframes shine{0%{left:-60%}60%,100%{left:130%}}
+
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;margin-top:22px}
+  .fact{background:#ffffff14;border:1px solid #ffffff33;border-radius:16px;padding:14px 10px}
+  .fact b{display:block;font-size:28px;font-weight:900;line-height:1.1}
+  .fact span{font-size:15px;font-weight:500;opacity:.9}
+  .note{margin-top:16px;font-size:15px;font-weight:500;opacity:.85;line-height:1.5}
+
+  footer{position:relative;z-index:1;text-align:center;font-size:13px;opacity:.7;padding:8px 16px 20px}
+
+  /* sticky bottom CTA */
+  .sticky{position:fixed;left:0;right:0;bottom:0;z-index:10;
+    padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+    background:linear-gradient(180deg,#061a5200 0%,#061a52e6 35%,#061a52 100%);
+    transform:translateY(120%);transition:transform .3s ease}
+  .sticky.show{transform:translateY(0)}
+  .sticky .btn{max-width:520px;margin:0 auto;min-height:60px;font-size:20px;animation:none}
+
+  @media (min-width:768px){
+    main{padding-top:32px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="snow" aria-hidden="true"></div>
+
+<main>
+  <div class="tag"><span class="dot" aria-hidden="true"></span>Boletos disponibles</div>
+
+  <div class="hero">
+    <img src="sorteo.webp" width="1254" height="1254"
+      alt="Sorteo Navideño Medio Melón de Conecta MX: solo 1000 emisiones a $690 cada una">
+  </div>
+
+  <section class="cta-zone" aria-label="Comprar boletos">
+    <p class="cta-label">¡Aparta tu boleto aquí!</p>
+    <div class="arrows" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21 3 11h5V3h8v8h5z"/></svg>
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21 3 11h5V3h8v8h5z"/></svg>
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21 3 11h5V3h8v8h5z"/></svg>
+    </div>
+    <div class="row">
+      <svg class="side-arrow" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12 11 3v5H3v8h8v5z"/></svg>
+      <a id="cta" class="btn" href="https://conectamx.rfs.mx/evento-3" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9a2 2 0 0 0 2-2V5h14v2a2 2 0 0 0 0 4v2a2 2 0 0 0 0 4v2H5v-2a2 2 0 0 0-2-2z"/><path d="M13 5v2M13 11v2M13 17v2"/></svg>
+        Comprar boletos
+      </a>
+      <svg class="side-arrow r" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12 11 3v5H3v8h8v5z"/></svg>
+    </div>
+  </section>
+
+  <div class="facts">
+    <div class="fact"><b>1000</b><span>boletos únicamente</span></div>
+    <div class="fact"><b>$690</b><span>cada boleto</span></div>
+  </div>
+  <p class="note">Solo hay 1000 boletos. Asegura tu lugar en el Sorteo Navideño antes de que se agoten.</p>
+</main>
+
+<footer>© 2026 Conecta MX · Sorteo Navideño Medio Melón</footer>
+
+<div class="sticky" id="sticky">
+  <a class="btn" href="https://conectamx.rfs.mx/evento-3" rel="noopener" tabindex="-1" aria-hidden="true">
+    Comprar boletos · $690
+  </a>
+</div>
+
+<script>
+  // Show sticky CTA only when the main button is off-screen
+  const sticky=document.getElementById('sticky');
+  new IntersectionObserver(([e])=>{
+    const show=!e.isIntersecting;
+    sticky.classList.toggle('show',show);
+    const a=sticky.querySelector('a');
+    a.tabIndex=show?0:-1; a.setAttribute('aria-hidden',String(!show));
+  }).observe(document.getElementById('cta'));
+</script>
+</body>
+</html>
