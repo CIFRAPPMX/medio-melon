@@ -163,6 +163,8 @@
   .cd-grid b{font-size:26px}
   .pay-note{margin-top:10px;text-align:center;font-size:14px;font-weight:500;color:var(--muted)}
   .pay-note strong{color:var(--navy)}
+  .cd-note{margin-top:6px;font-size:13px;opacity:.85}
+  .cd-note a{color:#fff}
 </style>
 </head>
 <body>
@@ -205,6 +207,7 @@
       <div><b id="cd-s">--</b><span>Seg</span></div>
     </div>
     <p class="cd-date"><strong>24 de diciembre de 2026, 8:00 p.m.</strong> (hora del centro de México)</p>
+    <p class="cd-note">Fecha sujeta a reprogramación conforme a las <a href="#bases">bases</a>.</p>
   </div>
 
 
@@ -226,7 +229,8 @@
           <li><strong>Boletos:</strong> emisión limitada de 1,500 boletos con un precio de $250.00 MXN cada uno. Solo participan los boletos pagados en su totalidad antes de la fecha del sorteo.</li>
           <li><strong>Fecha:</strong> 24 de diciembre de 2026 a las 8:00 p.m., hora del centro de México.</li>
           <li><strong>Mecánica:</strong> el boleto ganador se determina con base en el resultado oficial del sorteo de la <strong>Lotería Nacional</strong> celebrado el 24 de diciembre de 2026. Gana el boleto cuyo número coincida con las <strong>últimas cuatro cifras</strong> del número que obtenga el premio mayor.</li>
-          <li><strong>Número no vendido:</strong> si el número resultante no corresponde a un boleto vendido y pagado, se tomarán las últimas cuatro cifras del segundo premio de la Lotería Nacional, y así sucesivamente, hasta encontrar un boleto vendido y pagado.</li>
+          <li><strong>Número no vendido:</strong> si el número resultante no corresponde a un boleto vendido y pagado, el sorteo se realizará en una nueva fecha, con base en un sorteo posterior de la Lotería Nacional, en espera de que se agoten los boletos.</li>
+          <li><strong>Reprogramación:</strong> si al 24 de diciembre de 2026 no se han vendido todos los boletos, el sorteo podrá reprogramarse hasta en 2 ocasiones. Cada nueva fecha se anunciará en las redes oficiales de Conecta MX.</li>
           <li><strong>Cambio de fecha:</strong> si la Lotería Nacional no celebra su sorteo en la fecha indicada, se tomará como referencia el siguiente sorteo que celebre. El cambio se avisará en las redes oficiales de Conecta MX.</li>
           <li><strong>Participantes:</strong> exclusivo para personas mayores de 18 años con residencia en México.</li>
           <li><strong>Entrega del premio:</strong> se contactará al ganador por el teléfono registrado al comprar su boleto. El premio se entrega <strong>en efectivo</strong> si el ganador reside en <strong>Jalisco</strong>, y por <strong>transferencia SPEI</strong> a una cuenta a su nombre si reside en el resto del país. Para recibir el premio deberá presentar identificación oficial vigente y su boleto o comprobante de compra. El plazo para reclamar el premio es de 30 días naturales a partir de la fecha del sorteo.</li>
@@ -273,6 +277,10 @@
     });
     io.observe(document.getElementById('cta'));
   })();
+  // Abrir las bases al usar un enlace a ellas
+  document.querySelectorAll('a[href="#bases"]').forEach(function(l){
+    l.addEventListener('click',function(){ document.querySelector('#bases details').open=true; });
+  });
 </script>
 </body>
 </html>
