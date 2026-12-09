@@ -148,6 +148,19 @@
     *,*::before,*::after{animation:none!important;transition:none!important}
     html{scroll-behavior:auto}
   }
+
+  /* chips de valor: oro = dinero, azul marino = confianza, rojo = escasez */
+  .chips{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+  .chips li{border-radius:16px;padding:12px 6px;text-align:center;line-height:1.15}
+  .chips b{display:block;font-size:clamp(16px,4.6vw,20px);font-weight:900}
+  .chips span{font-size:13px;font-weight:600}
+  .c-gold{background:linear-gradient(180deg,#ffd95a,#f5b400);color:var(--ink)}
+  .c-navy{background:var(--navy);color:#fff}
+  .c-red{background:#fde7e9;color:var(--red-dark);border:2px solid var(--red)}
+  section.block{padding:20px 0 0}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .countdown{margin-top:18px;padding:14px 12px}
+  .cd-grid b{font-size:26px}
 </style>
 </head>
 <body>
@@ -192,67 +205,17 @@
     <p class="cd-date"><strong>24 de diciembre de 2026, 8:00 p.m.</strong> (hora del centro de México)</p>
   </div>
 
-  <div class="emotion">
-    <p class="big">Imagina empezar el año nuevo con <span>$250,000 pesos</span> en la mano.</p>
-    <p class="small">Y mientras tanto, gracias a tu boleto, un niño abre un regalo en Nochebuena. Esta Navidad todos ganamos.</p>
-  </div>
 
-  <section class="block" aria-labelledby="t-premio">
-    <span class="eyebrow">El premio</span>
-    <h2 class="title" id="t-premio">Un solo boleto puede <em>cambiar tu año</em></h2>
-    <div class="facts">
-      <div class="fact wide">
-        <span class="tag">Premio en efectivo</span>
-        <b>$250,000</b>
-        <span>pesos mexicanos para un solo ganador</span>
-      </div>
-      <div class="fact">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-        <b>24 dic</b><span>8:00 p.m.</span>
-      </div>
-      <div class="fact">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 15 8.5l7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg>
-        <b>Lotería Nacional</b><span>Resultado oficial y público</span>
-      </div>
-      <div class="fact">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9a2 2 0 0 0 2-2V5h14v2a2 2 0 0 0 0 4v2a2 2 0 0 0 0 4v2H5v-2a2 2 0 0 0-2-2z"/></svg>
-        <b>1,000</b><span>boletos únicamente</span>
-      </div>
-      <div class="fact">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2"/></svg>
-        <b>$690</b><span>por boleto</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" aria-labelledby="t-como">
-    <span class="eyebrow">Así de fácil</span>
-    <h2 class="title" id="t-como">Participa en <em>3 pasos</em></h2>
-    <ol class="steps">
-      <li><div><h3>Elige tu número</h3><p>Entra a la página de boletos y aparta el número que más te guste antes de que alguien más lo tome.</p></div></li>
-      <li><div><h3>Paga tu boleto</h3><p>Completa tu pago. Solo los boletos pagados en su totalidad participan en el sorteo.</p></div></li>
-      <li><div><h3>Sigue la Lotería Nacional</h3><p>El 24 de diciembre a las 8:00 p.m. revisa el resultado. Si tu número coincide, ¡ganas $250,000!</p></div></li>
-    </ol>
-  </section>
-
-  <section class="block" aria-labelledby="t-causa">
-    <span class="eyebrow">Navidad con causa</span>
-    <h2 class="title" id="t-causa">Tu boleto también <em>regala sonrisas</em></h2>
-    <p class="lead">Con tu participación apoyas la entrega de juguetes a niñas y niños de escasos recursos de nuestra región.</p>
-    <div class="cause">
-      <ul>
-        <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.2C1.1 8.6 3 5 6.5 5c2 0 3.4 1.1 4.2 2.4h2.6C14.1 6.1 15.5 5 17.5 5 21 5 22.9 8.6 21.5 11.8 19.5 16.4 12 21 12 21z"/></svg>Juguetes para niñas y niños que hoy no tendrían regalo.</li>
-        <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.2C1.1 8.6 3 5 6.5 5c2 0 3.4 1.1 4.2 2.4h2.6C14.1 6.1 15.5 5 17.5 5 21 5 22.9 8.6 21.5 11.8 19.5 16.4 12 21 12 21z"/></svg>Entregas en comunidades de nuestra propia región.</li>
-        <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.2C1.1 8.6 3 5 6.5 5c2 0 3.4 1.1 4.2 2.4h2.6C14.1 6.1 15.5 5 17.5 5 21 5 22.9 8.6 21.5 11.8 19.5 16.4 12 21 12 21z"/></svg>Tú participas por el premio y ellos reciben su Navidad.</li>
-      </ul>
-    </div>
-  </section>
+  <ul class="chips" aria-label="Datos del sorteo">
+    <li class="c-gold"><b>$250,000</b><span>en efectivo</span></li>
+    <li class="c-navy"><b>Lotería</b><span>Nacional</span></li>
+    <li class="c-red"><b>Solo 1,000</b><span>boletos</span></li>
+  </ul>
 
   <section class="block" id="bases" aria-labelledby="t-bases">
-    <span class="eyebrow">Transparencia</span>
-    <h2 class="title" id="t-bases">Bases del sorteo</h2>
-    <details open>
-      <summary>Leer las bases completas</summary>
+    <h2 class="sr" id="t-bases">Bases del sorteo</h2>
+    <details>
+      <summary>Bases del sorteo</summary>
       <div class="dbody">
         <ol>
           <li><strong>Organizador:</strong> Conecta MX.</li>
@@ -271,46 +234,6 @@
       </div>
     </details>
   </section>
-
-  <section class="block" aria-labelledby="t-faq">
-    <span class="eyebrow">Dudas</span>
-    <h2 class="title" id="t-faq">Preguntas frecuentes</h2>
-    <details>
-      <summary>¿Cómo sé si gané?</summary>
-      <div class="dbody">Revisa el resultado oficial de la Lotería Nacional el 24 de diciembre. Si las últimas tres cifras del premio mayor coinciden con tu boleto, ganaste. Además, te contactaremos al teléfono que registraste.</div>
-    </details>
-    <details>
-      <summary>¿Puedo comprar más de un boleto?</summary>
-      <div class="dbody">Sí. Puedes apartar todos los números que quieras mientras sigan disponibles. Más boletos, más oportunidades.</div>
-    </details>
-    <details>
-      <summary>¿Por qué se usa la Lotería Nacional?</summary>
-      <div class="dbody">Porque su resultado es público y oficial. Así nadie, ni siquiera nosotros, puede influir en quién gana.</div>
-    </details>
-    <details>
-      <summary>¿Cómo se entrega el premio?</summary>
-      <div class="dbody">Te contactamos, verificamos tu identificación y tu boleto, y te entregamos los $250,000 pesos conforme a las bases.</div>
-    </details>
-    <details>
-      <summary>¿Qué pasa si no se venden todos los boletos?</summary>
-      <div class="dbody">El sorteo se realiza igual en la fecha indicada. Si el número que resulte no fue vendido, se aplica la regla del siguiente premio de la Lotería Nacional que explican las bases.</div>
-    </details>
-  </section>
-
-  <div class="final">
-    <h2>Tu número puede ser <span>el ganador</span>. No te quedes sin el tuyo.</h2>
-    <div class="cta-zone">
-      <div class="arrows" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21 3 11h5V3h8v8h5z"/></svg>
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21 3 11h5V3h8v8h5z"/></svg>
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21 3 11h5V3h8v8h5z"/></svg>
-      </div>
-      <a class="btn" id="cta-final" href="https://conectamx.rfs.mx/evento-3" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9a2 2 0 0 0 2-2V5h14v2a2 2 0 0 0 0 4v2a2 2 0 0 0 0 4v2H5v-2a2 2 0 0 0-2-2z"/><path d="M13 5v2M13 11v2M13 17v2"/></svg>
-        Comprar boletos
-      </a>
-    </div>
-  </div>
 
   <p class="legal">Solo mayores de 18 años · <a href="#bases">Bases del sorteo</a> · © 2026 Conecta MX</p>
 </main>
@@ -335,7 +258,7 @@
     tick(); setInterval(tick,1000);
   })();
 
-  // Botón fijo solo cuando ningún botón principal está en pantalla
+  // Botón fijo solo cuando el botón principal no está en pantalla
   (function(){
     var sticky=document.getElementById('sticky'), a=sticky.querySelector('a');
     var seen=new Set();
@@ -345,7 +268,7 @@
       sticky.classList.toggle('show',show);
       a.tabIndex=show?0:-1; a.setAttribute('aria-hidden',String(!show));
     });
-    io.observe(document.getElementById('cta')); io.observe(document.getElementById('cta-final'));
+    io.observe(document.getElementById('cta'));
   })();
 </script>
 </body>
